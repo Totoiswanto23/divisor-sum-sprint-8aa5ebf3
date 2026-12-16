@@ -77,9 +77,16 @@ def fac(n):
         if prime(n):
             f.append(n)
         else:
-            d = rho(n)
-            stack.append(d)
-            stack.append(n // d)
+            # Perfect square (e.g. p**2, p**4): split via isqrt instead
+            # of Pollard-Brent, which needs ~sqrt(p) steps on p**2.
+            r = math.isqrt(n)
+            if r * r == n:
+                stack.append(r)
+                stack.append(r)
+            else:
+                d = rho(n)
+                stack.append(d)
+                stack.append(n // d)
     return f
 
 
