@@ -1,7 +1,11 @@
 import os, math
 
-# Small primes for cheap trial division (strips smooth factors fast).
-P = [p for p in range(2, 100) if all(p % q for q in range(2, p))]
+# Primes below 1000 for cheap trial division (strips smooth factors).
+_s = bytearray(b"\x01") * 1000
+for _p in range(2, 32):
+    if _s[_p]:
+        _s[_p * _p:1000:_p] = b"\x00" * len(range(_p * _p, 1000, _p))
+P = [p for p in range(2, 1000) if _s[p]]
 # Deterministic Miller-Rabin bases, exact for n < 2^64 (Sinclair set).
 B = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
